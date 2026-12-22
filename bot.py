@@ -36,7 +36,7 @@ logging.basicConfig(level=logging.INFO)
 # Токен бота от @BotFather. НЕ ХРАНИТЕ ТОКЕН В КОДЕ — задайте переменную окружения:
 #   Windows (cmd):   set BOT_TOKEN=123456:AA...
 #   Linux / macOS:   export BOT_TOKEN=123456:AA...
-BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
+BOT_TOKEN = os.getenv("BOT_TOKEN", "9090926124:AAHqAhwYi_QwziQt33pk5ki5niPIXwNmH0g").strip()
 
 # Имя файла базы данных (для теста: "test_outsourcing.db", для работы: "outsourcing.db")
 DB_PATH = os.getenv("DB_PATH", "test_outsourcing.db")
