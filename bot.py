@@ -39,7 +39,7 @@ logging.basicConfig(level=logging.INFO)
 BOT_TOKEN = os.getenv("BOT_TOKEN", "9090926124:AAHqAhwYi_QwziQt33pk5ki5niPIXwNmH0g").strip()
 
 # Имя файла базы данных (для теста: "test_outsourcing.db", для работы: "outsourcing.db")
-DB_PATH = os.getenv("DB_PATH", "test_outsourcing.db")
+DB_PATH = os.getenv("DB_PATH", "outsourcing.db")
 
 # Часовой пояс (для сроков диагностики и напоминаний)
 TIMEZONE_NAME = os.getenv("BOT_TZ", "Asia/Novosibirsk")
@@ -73,13 +73,13 @@ LOGISTICS_USER_IDS: set[int] = set()
 
 # --- НАПОМИНАНИЯ, ЭСКАЛАЦИИ И УТРЕННЯЯ СВОДКА ---
 # В тестовой базе (в имени файла есть "test") 1 час = 1 минута, ночного режима нет.
-QUIET_HOURS: tuple[int, int] | None = (21, 9)  # с 21:00 до 09:00 напоминания не шлём; None — выключить
-DIAG_REPEAT_HOURS = 2.0           # как часто повторять напоминание аутсорсеру о просроченной диагностике
+QUIET_HOURS: tuple[int, int] | None = (22, 10)  # с 21:00 до 09:00 напоминания не шлём; None — выключить
+DIAG_REPEAT_HOURS = 4.0           # как часто повторять напоминание аутсорсеру о просроченной диагностике
 DIAG_MAX_REMINDERS = 6            # максимум напоминаний по одному заказу
 DIAG_ESCALATE_AFTER_HOURS = 2.0   # через сколько после срока сообщить в чат логистики
 CLIENT_REMIND_AFTER_HOURS = 3.0   # через сколько напомнить, что нет решения клиента
 CLIENT_REMIND_REPEAT_HOURS = 6.0  # как часто повторять это напоминание
-DIGEST_HOUR = 9                   # время утренней сводки и переотправки карточек «без решения клиента»
+DIGEST_HOUR = 13                   # время утренней сводки и переотправки карточек «без решения клиента»
 DIGEST_MINUTE = 0
 DIGEST_MAX_PER_CATEGORY = 15      # сколько заказов показывать в каждой категории сводки
 ALBUM_WAIT_SEC = 1.5              # сколько ждать остальные фото, когда прислали сразу несколько
@@ -87,13 +87,13 @@ MAX_PHOTOS = 10                   # максимум фото к одной св
 
 # --- ГРУППА ЛОГИСТИКИ (форум с темами по точкам) ---
 LOGISTICS_GROUP = {
-    "chat_id": -1005788527820,  # chat_id группы логистики
+    "chat_id": -1002272127813,  # chat_id группы логистики
     "threads": {
-        "2552": 2,   # message_thread_id ветки точки 2552
-        "2554": 4,   # message_thread_id ветки точки 2554
-        "2555": 6,   # message_thread_id ветки точки 2555
-        "2578": 8,   # message_thread_id ветки точки 2578
-        "2867": 10,  # message_thread_id ветки точки 2867 (2556)
+        "2552": 3,   # message_thread_id ветки точки 2552
+        "2554": 5,   # message_thread_id ветки точки 2554
+        "2555": 4,   # message_thread_id ветки точки 2555
+        "2578": 2,   # message_thread_id ветки точки 2578
+        "2867": 17017,  # message_thread_id ветки точки 2867 (2556)
     },
     "fallback_thread_id": None,  # запасная ветка (например # Общая), если для точки указан 0
 }
@@ -104,49 +104,49 @@ OUTSOURCERS_GROUPS = {
     "gsmpro": {
         "title": "GSM-Pro/Pedant",
         "user_ids": set(),  # Telegram ID сотрудников аутсорсера (пусто = без ограничений)
-        "chat_id": -1005902554461,  # chat_id группы GSM-Pro
+        "chat_id": -1002221279394,  # chat_id группы GSM-Pro
         "has_topics": True,         # True = группа с темами
         "threads": {
-            "2552": 2,
-            "2554": 4,
-            "2555": 6,
-            "2578": 8,
-            "2867": 10,
+            "2552": 4,
+            "2554": 419,
+            "2555": 3,
+            "2578": 2,
+            "2867": 10760,
         },
         "fallback_thread_id": None,
     },
     "doctormobile": {
         "title": "Doctor mobile",
         "user_ids": set(),
-        "chat_id": 0,  # chat_id группы Doctor mobile
+        "chat_id": -1004439178689,  # chat_id группы Doctor mobile
         "has_topics": True,
         "threads": {
-            "2552": 0,
-            "2554": 0,
-            "2555": 0,
-            "2578": 0,
-            "2867": 0,
+            "2552": 2,
+            "2554": 3,
+            "2555": 4,
+            "2578": 5,
+            "2867": 6,
         },
         "fallback_thread_id": None,
     },
     "denis": {
         "title": "Денис (Ноутбуки/ТВ)",
         "user_ids": set(),
-        "chat_id": 0,  # chat_id группы Дениса
+        "chat_id": -1004335119531,  # chat_id группы Дениса
         "has_topics": True,
         "threads": {
-            "2552": 0,
-            "2554": 0,
-            "2555": 0,
-            "2578": 0,
-            "2867": 0,
+            "2552": 3,
+            "2554": 5,
+            "2555": 7,
+            "2578": 11,
+            "2867": 9,
         },
         "fallback_thread_id": None,
     },
     "alexander": {
         "title": "Александр.Ф.",
         "user_ids": set(),
-        "chat_id": -5292533504,  # chat_id группы Александра
+        "chat_id": -1003503937121,  # chat_id группы Александра
         "has_topics": False,      # False = обычная группа без тем (threads не нужны)
     },
 }
